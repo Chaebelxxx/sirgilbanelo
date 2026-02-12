@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="page-header">
+        <h2>Admin Dashboard</h2>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="card stat-card">Total: {{ total_appointments }}</div>
+        <div class="card stat-card">Pending: {{ pending_count }}</div>
+        <div class="card stat-card">Accepted: {{ accepted_count }}</div>
+        <div class="card stat-card">Completed: {{ completed_count }}</div>
+        <div class="card stat-card">Cancelled: {{ cancelled_count }}</div>
+        <div class="card stat-card">Revenue: {{ total_revenue }}</div>
+    </div>
+
+</div>
+
+
+{% endblock %}

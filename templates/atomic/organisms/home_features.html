@@ -1,0 +1,7 @@
+<section class="home-features">
+    <div class="container feature-grid">
+        {% for feature in features %}
+            {% include "atomic/molecules/feature_card.html" with title=feature.title description=feature.description %}
+        {% endfor %}
+    </div>
+</section>

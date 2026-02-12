@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Account Management{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="page-header">
+        <h1>Account Management</h1>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            {% include "atomic/atoms/alert.html" with message=message type=message.tags %}
+        {% endfor %}
+    {% endif %}
+
+    <div class="page-actions">
+        <a href="{% url 'account_create' %}" class="btn btn-primary">
+            ➕ Add New Account
+        </a>
+    </div>
+
+    <div class="card search-card">
+        <form method="get" class="search-form">
+            <input 
+                type="text" 
+                name="search"
+                value="{{ request.GET.search }}"
+                placeholder="Search accounts..."
+                class="input"
+            >
+            <button type="submit" class="btn btn-secondary">
+                Search
+            </button>
+        </form>
+    </div>
+
+    {% include "accounts/account_table.html" %}
+
+</div>
+
+{% endblock %}

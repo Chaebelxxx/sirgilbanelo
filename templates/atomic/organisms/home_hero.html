@@ -1,0 +1,22 @@
+<div class="home-hero">
+<section class="home-hero">
+    <div class="container">
+
+        <h1 class="hero-title">{{ heading }}</h1>
+        <p class="hero-tagline">{{ tagline }}</p>
+
+        {% if messages %}
+            <div class="hero-messages">
+                {% for message in messages %}
+                    {% include "atomic/atoms/alert.html" with message=message type=message.tags %}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="home-actions">
+            {% include "atomic/atoms/button.html" with href=login_url text="Login" class="btn-primary" %}
+            {% include "atomic/atoms/button.html" with href=register_url text="Register" class="btn-secondary" %}
+        </div>
+
+    </div>
+</section>

@@ -1,0 +1,11 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<div class="home-container">
+
+    {% include "atomic/organisms/home_hero.html" with heading="☕ Welcome to Banelo" tagline="Your Premium Appointment Booking System" login_url=login_url register_url=register_url %}
+
+    {% include "atomic/organisms/home_features.html" %}
+
+</div>
+{% endblock %}

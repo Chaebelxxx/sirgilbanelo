@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Appointment Detail{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="page-header">
+            <h2>Appointment Details</h2>
+        </div>
+
+        <div class="detail-list">
+            <p><strong>Package:</strong> {{ appointment.package.name }}</p>
+            <p><strong>Date:</strong> {{ appointment.event_date }}</p>
+            <p><strong>Location:</strong> {{ appointment.event_location }}</p>
+            <p><strong>Status:</strong> {{ appointment.status }}</p>
+            <p><strong>Total Price:</strong> ₱{{ appointment.total_price }}</p>
+
+            {% if appointment.customer_note %}
+                <p><strong>Special Request:</strong><br>
+                {{ appointment.customer_note }}
+                </p>
+            {% endif %}
+        </div>
+
+        <div class="form-actions">
+            <a href="{% url 'appointment_dashboard' %}" class="btn btn-secondary">
+                Back
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

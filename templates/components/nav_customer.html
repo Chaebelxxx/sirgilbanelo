@@ -1,0 +1,20 @@
+<nav class="nav">
+    <div class="container nav-inner">
+
+        <a href="/" class="nav-brand">My Project</a>
+
+        <ul class="nav-menu">
+            <li>
+                <a href="{% url 'package_list' %}" class="nav-link">Packages</a>
+            </li>
+            <li>
+                <a href="{% url 'appointment_dashboard' %}" class="nav-link">My Appointments</a>
+            </li>
+            <li>
+                <a href="{% url 'logout' %}" class="nav-link">Logout</a>
+            </li>
+        </ul>
+
+    </div>
+</nav>
+

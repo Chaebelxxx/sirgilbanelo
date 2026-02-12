@@ -1,0 +1,357 @@
+/* ============================================
+   PROJECT SYSTEM UI - ATOMIC DESIGN
+   static/css/system.css
+   ============================================ */
+
+/* ============================================
+   ATOMS - RESET & TOKENS
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Brand Colors */
+    --primary: #6F4E37;
+    --primary-dark: #5A3E2B;
+    --accent: #D9B382;
+
+    /* Neutrals */
+    --bg: #F9F6F3;
+    --surface: #FFFFFF;
+    --border: #E5E0DA;
+
+    /* Text */
+    --text-main: #2B2B2B;
+    --text-muted: #7A7A7A;
+    --text-inverse: #FFFFFF;
+
+    /* Status */
+    --success: #4CAF50;
+    --warning: #FF9800;
+    --danger: #E53935;
+
+    /* Spacing */
+    --xs: 0.5rem;
+    --sm: 0.75rem;
+    --md: 1rem;
+    --lg: 1.5rem;
+    --xl: 2rem;
+    --xxl: 3rem;
+
+    /* Radius */
+    --r-sm: 6px;
+    --r-md: 10px;
+    --r-lg: 16px;
+
+    /* Shadow */
+    --shadow-sm: 0 2px 6px rgba(0,0,0,0.08);
+    --shadow-md: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+/* ============================================
+   ATOMS - TYPOGRAPHY
+   ============================================ */
+
+h1 { font-size: 2rem; font-weight: 600; }
+h2 { font-size: 1.5rem; font-weight: 600; }
+h3 { font-size: 1.25rem; font-weight: 600; }
+h4 { font-size: 1.1rem; font-weight: 600; }
+
+p {
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+/* ============================================
+   ATOMS - INPUTS
+   ============================================ */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: var(--sm);
+    border-radius: var(--r-sm);
+    border: 1px solid var(--border);
+    font-size: 0.95rem;
+    background-color: var(--surface);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* ============================================
+   ATOMS - BUTTONS
+   ============================================ */
+
+.btn {
+    display: inline-block;
+    padding: 0.6rem 1.3rem;
+    border-radius: var(--r-md);
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--text-inverse);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    background-color: rgba(111, 78, 55, 0.08);
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    color: var(--text-inverse);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* ============================================
+   ATOMS - BADGES
+   ============================================ */
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--r-sm);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.badge-success {
+    background-color: rgba(76,175,80,0.15);
+    color: var(--success);
+}
+
+.badge-warning {
+    background-color: rgba(255,152,0,0.15);
+    color: var(--warning);
+}
+
+/* ============================================
+   MOLECULES - LAYOUT HELPERS
+   ============================================ */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--lg);
+}
+
+.main-content {
+    padding: var(--xl) 0;
+}
+
+.flex {
+    display: flex;
+}
+
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.grid {
+    display: grid;
+    gap: var(--lg);
+}
+
+/* ============================================
+   MOLECULES - CARDS & FORMS
+   ============================================ */
+
+.card {
+    background-color: var(--surface);
+    border-radius: var(--r-lg);
+    padding: var(--lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.form-group {
+    margin-bottom: var(--lg);
+}
+
+.form-label {
+    display: block;
+    margin-bottom: var(--xs);
+    font-weight: 500;
+}
+
+.form-actions {
+    display: flex;
+    gap: var(--md);
+    margin-top: var(--lg);
+}
+
+/* ============================================
+   ORGANISMS - NAVIGATION
+   ============================================ */
+
+.nav {
+    background-color: var(--surface);
+    box-shadow: var(--shadow-sm);
+    padding: var(--md) 0;
+    margin-bottom: var(--xl);
+}
+
+.nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: var(--lg);
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.nav-link:hover {
+    color: var(--primary);
+}
+
+/* ============================================
+   ORGANISMS - AUTH (LOGIN / REGISTER)
+   ============================================ */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--lg);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: var(--xl);
+}
+
+/* ============================================
+   ORGANISMS - PACKAGE LIST (HOME)
+   ============================================ */
+
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--lg);
+}
+
+.package-card img {
+    width: 100%;
+    border-radius: var(--r-md);
+    margin-bottom: var(--sm);
+}
+
+/* ============================================
+   ORGANISMS - APPOINTMENTS
+   ============================================ */
+
+.appointment-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--md);
+}
+
+.appointment-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--surface);
+    padding: var(--md);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+    .nav-menu {
+        gap: var(--md);
+        flex-wrap: wrap;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn-block-mobile {
+        width: 100%;
+    }
+}
+
+
+.auth-page {
+    max-width: 500px;
+    margin: 40px auto;
+}
+
+.auth-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.auth-links {
+    display: flex;
+    gap: 10px;
+}
+
+.auth-title {
+    margin: 0;
+}

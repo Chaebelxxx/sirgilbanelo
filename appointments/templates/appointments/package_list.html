@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+
+    <div class="page-header">
+        <h2>Available Packages</h2>
+    </div>
+
+    <div class="package-grid">
+        {% for package in packages %}
+            <div class="card package-card">
+                <h3>{{ package.name }}</h3>
+                <p>{{ package.description }}</p>
+                <p><strong>₱{{ package.price }}</strong></p>
+
+                <a href="{% url 'appointment_create' package_id=package.id %}"
+                   class="btn btn-primary">
+                    Book Now
+                </a>
+            </div>
+        {% empty %}
+            <div class="card">
+                <p>No packages available at the moment.</p>
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+
+{% endblock %}

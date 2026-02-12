@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Cancel Appointment{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="page-header">
+            <h2>Cancel Appointment</h2>
+        </div>
+
+        <p class="text-danger">
+            Are you sure you want to cancel this booking?
+        </p>
+
+        <form method="POST" class="form-actions">
+            {% csrf_token %}
+
+            {% include "atomic/atoms/button.html" with text="Yes, Cancel" class="btn-danger" %}
+
+            <a href="{% url 'appointment_dashboard' %}" class="btn btn-secondary">
+                Back
+            </a>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

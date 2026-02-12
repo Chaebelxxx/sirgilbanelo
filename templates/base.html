@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}My Project{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/system.css">
+</head>
+<body>
+
+{% if user.is_authenticated %}
+
+    {% if user.is_staff or user.is_superuser %}
+        {% include "components/nav_admin.html" %}
+    {% else %}
+        {% include "components/nav_customer.html" %}
+    {% endif %}
+
+{% endif %}
+
+<div class="main-content">
+    {% block content %}
+    {% endblock %}
+</div>
+
+</body>
+</html>

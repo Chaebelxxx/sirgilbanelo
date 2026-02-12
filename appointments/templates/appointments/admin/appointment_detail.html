@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="page-header">
+            <h2>Appointment Detail</h2>
+        </div>
+
+        <div class="detail-list">
+            <p><strong>Customer:</strong> {{ appointment.customer.username }}</p>
+            <p><strong>Package:</strong> {{ appointment.package.name }}</p>
+            <p><strong>Date:</strong> {{ appointment.event_date }}</p>
+            <p><strong>Location:</strong> {{ appointment.event_location }}</p>
+            <p><strong>Note:</strong> {{ appointment.customer_note }}</p>
+            <p><strong>Status:</strong> {{ appointment.status }}</p>
+        </div>
+
+        <div class="form-actions">
+            <a href="{% url 'admin_appointment_status' appointment.id 'accepted' %}"
+               class="btn btn-primary btn-sm">Accept</a>
+
+            <a href="{% url 'admin_appointment_status' appointment.id 'rejected' %}"
+               class="btn btn-danger btn-sm">Reject</a>
+
+            <a href="{% url 'admin_appointment_status' appointment.id 'completed' %}"
+               class="btn btn-success btn-sm">Complete</a>
+
+            <a href="{% url 'admin_appointment_status' appointment.id 'cancelled' %}"
+               class="btn btn-warning btn-sm">Cancel</a>
+
+            <a href="{% url 'admin_appointment_status' appointment.id 'archived' %}"
+               class="btn btn-secondary btn-sm">Archive</a>
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

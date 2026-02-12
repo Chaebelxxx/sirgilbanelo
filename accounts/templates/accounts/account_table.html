@@ -1,0 +1,35 @@
+{% extends "atomic/organisms/table_layout.html" %}
+
+{% block table_headers %}
+    <th>ID</th>
+    <th>Username</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Date Joined</th>
+    <th>Admin</th>
+    <th>Actions</th>
+{% endblock %}
+
+{% block table_body %}
+    {% for account in accounts %}
+    <tr>
+        <td>{{ account.id }}</td>
+        <td>{{ account.username }}</td>
+        <td>{{ account.first_name }} {{ account.last_name }}</td>
+        <td>{{ account.email }}</td>
+        <td>{{ account.is_staff|yesno:"Yes,No" }}</td>
+        <td class="table-actions">
+            <a href="{% url 'account_update' account.pk %}" class="btn btn-secondary btn-sm">
+                Edit
+            </a>
+            <a href="{% url 'account_delete' account.pk %}" class="btn btn-danger btn-sm">
+                Delete
+            </a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="7">No accounts found.</td>
+    </tr>
+    {% endfor %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="page-header">
+        <h2>{{ form_title }}</h2>
+    </div>
+
+    {% include "atomic/organisms/form_layout.html" with form=form action="" button_text="Save" %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,23 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-page">
+
+    <div class="auth-header">
+        <h2 class="auth-title">Register</h2>
+
+        <div class="auth-links">
+            <a href="{% url 'home' %}" class="btn btn-outline">
+                ← Back to Home
+            </a>
+
+            <a href="{% url 'login' %}" class="btn btn-secondary">
+                Already have an account?
+            </a>
+        </div>
+    </div>
+
+    {% include "atomic/organisms/form_layout.html" with form=form action="" button_text="Register" %}
+
+</div>
+{% endblock %}

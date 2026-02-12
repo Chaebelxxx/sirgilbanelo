@@ -1,0 +1,18 @@
+<div class="auth-container">
+    <div class="card auth-card">
+
+        <form method="post" action="{{ action }}" class="form">
+            {% csrf_token %}
+
+            {% for field in form %}
+                {% include "atomic/molecules/form_field.html" with field=field %}
+            {% endfor %}
+
+            <div class="form-actions">
+                {% include "atomic/atoms/button.html" with type="submit" text=button_text variant="btn-primary" extra_classes="btn-block" %}
+            </div>
+
+        </form>
+
+    </div>
+</div>

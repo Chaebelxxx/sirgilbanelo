@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Account{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="page-header">
+        <h1>{{ action }} Account</h1>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            {% include "atomic/atoms/alert.html"
+                with message=message type=message.tags %}
+        {% endfor %}
+    {% endif %}
+
+    {% include "atomic/organisms/form_layout.html"
+        with form=form action="" button_text="💾 Save Account" %}
+
+    <div class="form-actions">
+        <a href="{% url 'account_list' %}" class="btn btn-secondary">
+            Cancel
+        </a>
+    </div>
+
+</div>
+
+
+{% endblock %}
